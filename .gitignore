@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# prisma generated client
+/generated
+
+# local MySQL runtime
+/.mysql/
+/.mysql-setup.zip
+/.mysql-download.log

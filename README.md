@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MyFinance – Control Financiero Personal
 
-## Getting Started
+Aplicación web personal para registrar ingresos, gastos y transferencias entre cuatro cuentas financieras. Hecha con Next.js 16, TypeScript, Tailwind CSS 4, Prisma 7 y MySQL.
 
-First, run the development server:
+Las etapas 1 a 4 ya están implementadas: base de datos, backend, interfaz, reportes, gráficos y exportaciones.
+
+## Requisitos
+
+- Node.js 20.19 o superior (probado con Node 24).
+- Un servidor MySQL 8 o compatible.
+
+## Configuración
+
+1. Instala dependencias:
+
+```bash
+npm install
+```
+
+2. Crea la base de datos con el SQL del proyecto:
+
+```bash
+mysql -u root -p < database/myfinance_db.sql
+```
+
+3. Copia `.env.example` a `.env` y ajusta:
+
+```
+DATABASE_URL="mysql://usuario:clave@host:3306/myfinance_db"
+SESSION_SECRET="secreto-largo-de-32-o-mas-caracteres"
+OWNER_NAME="Tu nombre"
+OWNER_EMAIL="tu-correo@example.com"
+OWNER_PASSWORD="tu-clave-de-al-menos-8-caracteres"
+```
+
+Si prefieres que Prisma cree las tablas, usa `npm run db:push` en lugar del SQL.
+
+4. Crea el usuario propietario y las categorías iniciales:
+
+```bash
+npm run db:seed
+```
+
+El seed se puede ejecutar de nuevo: actualiza la clave del propietario y no duplica categorías.
+
+5. Inicia la aplicación:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script | Uso |
+|---|---|
+| `npm run dev` | Servidor de desarrollo. |
+| `npm run build` | Genera el cliente Prisma y compila. |
+| `npm run start` | Servidor de producción. |
+| `npm run lint` | ESLint. |
+| `npm run db:generate` | Regenera el cliente Prisma. |
+| `npm run db:push` | Sincroniza el esquema Prisma con MySQL. |
+| `npm run db:migrate` | Crea una migración de Prisma. |
+| `npm run db:seed` | Crea el propietario y las categorías iniciales. |
+| `npm run db:studio` | Abre Prisma Studio. |
 
-## Learn More
+## Documentación
 
-To learn more about Next.js, take a look at the following resources:
+- [API](docs/API.md): rutas, cuerpos, filtros y errores.
+- [Arquitectura](docs/ARQUITECTURA.md): diseño, reglas de negocio y seguridad.
+- [SQL de la base de datos](database/myfinance_db.sql).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estado
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [x] Etapa 1: diseño, esquema de base de datos y relaciones.
+- [x] Etapa 2: backend (autenticación, CRUD, reglas de negocio y cálculo de saldos).
+- [x] Etapa 3: frontend (dashboard, formularios, cuentas, movimientos, filtros).
+- [x] Etapa 4: reportes por período, cuenta y categoría, gráficos y exportaciones a Excel (CSV) y PDF (imprimir).
+- [ ] Etapa 5: pruebas y despliegue.
